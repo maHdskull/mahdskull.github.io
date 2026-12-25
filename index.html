@@ -30,7 +30,7 @@ a{color:inherit}
 h1,h2{font-family:var(--brush);font-weight:400;line-height:1;margin:0}
 
 /* hero */
-.hero{background:radial-gradient(ellipse at 70% 30%,#1f3626 0,var(--green) 65%);color:var(--bone);padding:18px 6vw 70px}
+.hero{background:radial-gradient(ellipse at 70% 30%,#1f3626 0,var(--green) 65%);color:var(--bone);padding:18px 6vw 110px}
 nav{display:flex;justify-content:flex-end;align-items:center;gap:26px;font-weight:800;font-size:16px}
 nav a{text-decoration:none}
 nav a:hover{text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:5px}
@@ -55,6 +55,33 @@ body.lock{overflow:hidden}
 #intro{position:fixed;inset:0;z-index:40;overflow:hidden;cursor:pointer;background:radial-gradient(ellipse at 50% 45%,#16301f,#0a140e 70%);transition:opacity 1s ease;animation:gone .01s 14s forwards}
 #intro.open{opacity:0}
 #lg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero,#about,#reviews,#hello,footer{position:relative}
+.forest{position:absolute;z-index:2;pointer-events:none;line-height:0}
+.forest svg{display:block;width:100%;height:auto;overflow:visible}
+.fa{left:0;bottom:0;width:min(40vw,300px)}
+.fb{right:0;bottom:0;width:min(38vw,280px)}
+.fc{right:2vw;bottom:0;width:min(36vw,250px)}
+.fd{left:0;bottom:0;width:min(40vw,290px);transform:scaleX(-1)}
+.fe{left:7vw;bottom:calc(100% - 8px);width:min(46vw,260px)}
+.forest .m{pointer-events:auto;transform-box:fill-box;transform-origin:50% 100%;transform:scale(0);transition:transform .9s cubic-bezier(.3,1.5,.5,1) var(--d,0s)}
+.forest.in .m{transform:scale(1)}
+.forest .mt{pointer-events:none}
+.forest .m:not(.mt):hover,.forest .m.wob{animation:sway .9s ease}
+@keyframes sway{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.05) rotate(-2.5deg)}65%{transform:scale(1.02) rotate(2deg)}}
+.forest:not(.in) .gl{opacity:0}
+.forest.in .gl{opacity:.6;animation:gp 5s ease-in-out infinite var(--d,0s)}
+@keyframes gp{50%{opacity:1}}
+.eyes{position:absolute;z-index:3;width:92px;height:45px;opacity:0;transition:opacity 1.2s .3s;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.eyes.in{opacity:1}
+.eyes svg{display:block;width:100%;height:100%;filter:drop-shadow(0 0 5px rgba(216,232,92,.45))}
+.eyes .pu{transform:translate(calc(var(--px,0)*1px),calc(var(--py,0)*1px));transition:transform .25s ease-out}
+.eyes .lid{transform-box:fill-box;transform-origin:50% 0;transform:scaleY(1)}
+.eyes.in .lid{animation:blink 6s infinite var(--bd,0s)}
+.eyes.shut .lid{animation:none;transform:scaleY(1);transition:transform .15s}
+@keyframes blink{0%,94%,100%{transform:scaleY(0)}96.5%{transform:scaleY(1)}}
+.e1{left:46%;bottom:26px}.e2{left:5vw;bottom:36px}.e3{right:6vw;top:80px}.e4{right:10vw;top:-24px}
+@media (prefers-reduced-motion:reduce){.forest .m{transform:scale(1)!important;transition:none}.forest .gl{opacity:.7!important;animation:none}.eyes{opacity:1;transition:none}.eyes .lid{animation:none!important;transform:scaleY(0)!important}}
+
 #sfxBtn{position:fixed;left:max(14px,env(safe-area-inset-left));bottom:max(14px,env(safe-area-inset-bottom));z-index:45;width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,14,10,.6);color:var(--bone);display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px rgba(230,224,204,.2)}
 #sfxBtn:hover{color:var(--glow)}
 #sfxBtn .x{display:none}#sfxBtn.off .w{display:none}#sfxBtn.off .x{display:block}
@@ -152,6 +179,34 @@ img.rnd{border-radius:50%}
 #lb{position:fixed;inset:0;z-index:35;display:none;align-items:center;justify-content:center;background:rgba(6,10,7,.88);padding:5vw;cursor:zoom-out}
 #lb.on{display:flex}
 #lb [hidden]{display:none!important}
+/* mushrooms and eyes, from the maHd logo */
+.hero,#about,#reviews,#hello,footer{position:relative}
+.st .ms{fill:currentColor}
+.st.on .ms{filter:drop-shadow(0 0 6px rgba(216,232,92,.6))}
+.ms{fill:#4a4033;margin-right:2px;vertical-align:-3px}.ms.on{fill:var(--glow);filter:drop-shadow(0 0 5px rgba(216,232,92,.55))}
+.shrooms{position:absolute;left:0;right:0;height:0;pointer-events:none;z-index:3}
+.shrooms.bot{bottom:0}
+.shrooms svg,.sp svg{position:absolute;bottom:0;overflow:visible;transform-origin:50% 100%;filter:drop-shadow(0 0 7px var(--g,rgba(216,232,92,.45)))}
+.shrooms svg{transform:rotate(var(--r,0deg)) scale(0)}
+.shrooms.in svg{animation:grow .9s cubic-bezier(.3,1.5,.5,1) both;animation-delay:var(--d,0s)}
+@keyframes grow{from{transform:rotate(var(--r,0deg)) scale(0)}to{transform:rotate(var(--r,0deg)) scale(1)}}
+.shrooms .e,.sp .e{animation:blink 3.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+.sp{position:absolute;z-index:15;pointer-events:none;width:0;height:0;transition:opacity 1s}
+.sp svg{animation:grow .7s cubic-bezier(.3,1.7,.5,1) both}
+.peep{position:fixed;z-index:20;pointer-events:none;width:48px;height:20px;opacity:0;transition:opacity .7s}
+.peep.on{opacity:1}
+.peep::before{content:"";position:absolute;inset:-16px -26px;background:radial-gradient(ellipse at center,rgba(3,6,4,.85),transparent 70%)}
+.peep i{position:absolute;top:1px;width:17px;height:17px;border-radius:50%;background:#f2f0b4;box-shadow:0 0 12px 3px rgba(216,232,92,.55);animation:blink 4.2s infinite}
+.peep i:first-child{left:2px}.peep i:last-child{right:2px}
+.peep b{position:absolute;left:50%;top:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:#0a0d09;transform:translate(var(--px,0),var(--py,0));transition:transform .25s}
+.btn .be{position:absolute;display:flex;gap:7px;opacity:0;transition:opacity .35s;pointer-events:none;z-index:1}
+.be u{display:block;width:7px;height:7px;border-radius:50%;background:#f2f0b4;box-shadow:0 0 8px 2px rgba(216,232,92,.6);animation:blink 3s infinite}
+.btn:hover .be,.btn:focus-visible .be,.btn.peek .be{opacity:1}
+.jsr .rvl{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.jsr .rvl.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.shrooms svg{animation:none!important;transform:rotate(var(--r,0deg)) scale(1)}.sp svg,.shrooms .e,.sp .e,.peep i,.be u{animation:none}.jsr .rvl{opacity:1;transform:none;transition:none}}
+
 #lb video{max-width:100%;max-height:100%;border-radius:3px;background:#000;filter:drop-shadow(0 14px 26px rgba(0,0,0,.6))}
 .upbox{margin:26px 0 0;display:grid;gap:14px;max-width:520px}
 .upbox[hidden]{display:none}
@@ -173,11 +228,26 @@ img.rnd{border-radius:50%}
 <filter id="fog" x="-40%" y="-120%" width="180%" height="340%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".022 .05" numOctaves="4" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="38" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.9 -.3" result="a"/><feComposite in="d" in2="a" operator="in" result="c"/><feGaussianBlur in="c" stdDeviation="1.6"/></filter>
 <filter id="fog2" x="-40%" y="-120%" width="180%" height="340%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".03 .07" numOctaves="3" seed="21" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="28" xChannelSelector="R" yChannelSelector="G" result="d"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.8 -.25" result="a"/><feComposite in="d" in2="a" operator="in" result="c"/><feGaussianBlur in="c" stdDeviation="2"/></filter>
 </defs></svg>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<linearGradient id="gStem" x1="0" x2="1"><stop offset="0" stop-color="#9c8f6c"/><stop offset=".35" stop-color="#efe6c8"/><stop offset=".7" stop-color="#bfb18a"/><stop offset="1" stop-color="#5f553d"/></linearGradient>
+<radialGradient id="gCapA" cx=".42" cy=".3" r=".8"><stop offset="0" stop-color="#f6ffc0"/><stop offset=".4" stop-color="#c9e25e"/><stop offset=".8" stop-color="#7c9c30"/><stop offset="1" stop-color="#34481a"/></radialGradient>
+<radialGradient id="gCapB" cx=".4" cy=".28" r=".85"><stop offset="0" stop-color="#e29a68"/><stop offset=".45" stop-color="#a9582f"/><stop offset=".85" stop-color="#65301a"/><stop offset="1" stop-color="#341a0e"/></radialGradient>
+<radialGradient id="gCapC" cx=".4" cy=".3" r=".85"><stop offset="0" stop-color="#d3b890"/><stop offset=".5" stop-color="#8a6a46"/><stop offset="1" stop-color="#3f2e1c"/></radialGradient>
+<radialGradient id="gGlow"><stop offset="0" stop-color="#d8e85c" stop-opacity=".55"/><stop offset="1" stop-color="#d8e85c" stop-opacity="0"/></radialGradient>
+<radialGradient id="gEye" cx=".45" cy=".4" r=".7"><stop offset="0" stop-color="#fbffd0"/><stop offset=".55" stop-color="#d8e85c"/><stop offset="1" stop-color="#6f8a1c"/></radialGradient>
+<radialGradient id="gDark"><stop offset="0" stop-color="#000" stop-opacity=".95"/><stop offset=".6" stop-color="#000" stop-opacity=".7"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+<clipPath id="ek"><path d="M-13 0C-8-9 8-9 13 0C8 9-8 9-13 0Z"/></clipPath>
+<symbol id="mA" viewBox="0 0 60 120"><ellipse cx="30" cy="116" rx="22" ry="4" fill="#050805" opacity=".6"/><path d="M26 114C27 92 25.5 72 27.5 49h5c2 23.5.5 43.5 2 65z" fill="url(#gStem)"/><path d="M30 52C13 52 4 37 6.5 25 10 9 22 2 30 2s20 7 23.5 23C56 37 47 52 30 52z" fill="url(#gCapA)"/><path d="M8 34c6 11 14 15 22 15s16-4 22-15c-3 12-12 20-22 20S11 46 8 34z" fill="#1d2a0c" opacity=".55"/><path d="M15 15c3-5 8-8 15-9" stroke="#fffedb" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".75"/><path d="M22 52c1 8 1.5 40 .5 60" stroke="#fff" stroke-opacity=".18" fill="none"/></symbol>
+<symbol id="mB" viewBox="0 0 100 100"><ellipse cx="50" cy="97" rx="26" ry="4" fill="#050805" opacity=".6"/><path d="M41 96C39 82 43 68 42 55h16c-1 13 3 27 1 41z" fill="url(#gStem)"/><path d="M50 6C22 6 6 26 8 45c1 7 13 9 24 7 12 4 24 4 36 0 11 2 23 0 24-7C94 26 78 6 50 6z" fill="url(#gCapB)"/><path d="M30 52c14 8 26 8 40 0-8 12-32 12-40 0z" fill="#1f0f08" opacity=".75"/><ellipse cx="33" cy="27" rx="6.5" ry="4.2" fill="#f1e6c8" opacity=".92"/><ellipse cx="55" cy="19" rx="5" ry="3.2" fill="#f1e6c8" opacity=".9"/><ellipse cx="72" cy="32" rx="6" ry="3.8" fill="#f1e6c8" opacity=".88"/><ellipse cx="48" cy="38" rx="4.2" ry="2.6" fill="#f1e6c8" opacity=".85"/><path d="M20 22c5-9 15-13 26-14" stroke="#fff1d6" stroke-width="2.4" fill="none" stroke-linecap="round" opacity=".5"/></symbol>
+<symbol id="mC" viewBox="0 0 90 60"><ellipse cx="45" cy="57" rx="36" ry="3.2" fill="#050805" opacity=".55"/><path d="M26 56C25 48 27 42 26.5 36h6c-.5 6 1.5 12 .5 20z" fill="url(#gStem)"/><path d="M29.5 10c-13 0-20 9-19 19 .5 5 9 7 19 7s18.5-2 19-7c1-10-6-19-19-19z" fill="url(#gCapC)"/><path d="M56 56c-1-6 1-11 0-17h5c-.5 6 1 11 .5 17z" fill="url(#gStem)"/><path d="M58.5 24c-9 0-14 6-13 13 .4 4 7 5 13 5s12.6-1 13-5c1-7-4-13-13-13z" fill="url(#gCapC)"/><path d="M72 56c0-4 .5-7 0-10h4c0 3 .5 6 .5 10z" fill="url(#gStem)"/><path d="M74 36c-6 0-9 4-8.5 8.5.3 2.5 4 3.5 8.5 3.5s8.2-1 8.5-3.5C83 40 80 36 74 36z" fill="url(#gCapC)"/><path d="M18 21c3-5 8-8 14-8" stroke="#fff" stroke-opacity=".4" stroke-width="2" fill="none" stroke-linecap="round"/></symbol>
+<symbol id="mt" viewBox="0 0 40 14"><path d="M0 14C3 6 5 11 8 3c3 8 6 3 9 11zM14 14c3-9 6-3 9-10 3 8 6 3 9 10zM26 14c2-6 4-3 6-8 2 5 5 3 8 8z" fill="#1a2f15"/><path d="M4 14c2-4 3-2 5-6 2 4 3 2 5 6zM28 14c1-3 2-2 4-5 1 3 3 2 4 5z" fill="#2c4a22" opacity=".8"/></symbol>
+</defs></svg>
 <canvas id="flies" aria-hidden="true"></canvas>
 <button id="sfxBtn" type="button" aria-pressed="true" aria-label="Turn sound off"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M19 6a8 8 0 0 1 0 12"/><path class="x" d="M17 9l5 6M22 9l-5 6"/></svg></button>
 <div id="intro" aria-hidden="true"><canvas id="lg"></canvas><div class="itxt"><span>Tap to enter</span></div></div>
 
 <header class="hero">
+  <div class="forest fa" data-f="a"></div><div class="forest fb" data-f="b"></div><div class="eyes e1"></div>
   <nav aria-label="Main"><a href="#about">About</a><a href="#reviews">Reviews</a><a href="#hello">Say hello</a><a class="btn" href="#stuff">My stuff</a></nav>
   <div class="wrap">
     <div>
@@ -194,6 +264,7 @@ img.rnd{border-radius:50%}
 
 <main>
 <section id="about">
+  <div class="forest fc" data-f="c"></div><div class="eyes e2"></div>
   <div class="wrap">
     <div class="skullbox">
       <div class="bubble" id="bubble" aria-live="polite">Nothing for sale. Yet.</div>
@@ -210,14 +281,15 @@ img.rnd{border-radius:50%}
   </div>
 </section>
 
-<section id="reviews"><div class="wrap">
+<section id="reviews">
+  <div class="forest fd" data-f="a"></div><div class="eyes e3"></div><div class="wrap">
   <h2>Reviews</h2>
   <p class="lede">Leave a note about maHd. Good, bad, or haunted.</p>
   <form id="rvForm" autocomplete="off">
     <input class="hp" id="rvWeb" tabindex="-1" autocomplete="off" aria-hidden="true">
     <label>Your name<input id="rvName" maxlength="40" required></label>
     <div><div style="font-weight:600;font-size:15px;color:var(--on-ink-dim)">Your rating</div>
-      <div class="stars" role="group" aria-label="Rating"><button type="button" class="st" aria-label="1 star">&#9733;</button><button type="button" class="st" aria-label="2 stars">&#9733;</button><button type="button" class="st" aria-label="3 stars">&#9733;</button><button type="button" class="st" aria-label="4 stars">&#9733;</button><button type="button" class="st" aria-label="5 stars">&#9733;</button></div></div>
+      <div class="stars" role="group" aria-label="Rating"><button type="button" class="st" aria-label="1 star"><svg class="ms" viewBox="0 0 40 52" width="30" height="39" aria-hidden="true"><rect x="16" y="27" width="9" height="25" rx="4"/><path d="M2 29C2 12 12 2 20 2s18 10 18 27c0 2-3 3-6 3H8c-3 0-6-1-6-3z"/></svg></button><button type="button" class="st" aria-label="2 stars"><svg class="ms" viewBox="0 0 40 52" width="30" height="39" aria-hidden="true"><rect x="16" y="27" width="9" height="25" rx="4"/><path d="M2 29C2 12 12 2 20 2s18 10 18 27c0 2-3 3-6 3H8c-3 0-6-1-6-3z"/></svg></button><button type="button" class="st" aria-label="3 stars"><svg class="ms" viewBox="0 0 40 52" width="30" height="39" aria-hidden="true"><rect x="16" y="27" width="9" height="25" rx="4"/><path d="M2 29C2 12 12 2 20 2s18 10 18 27c0 2-3 3-6 3H8c-3 0-6-1-6-3z"/></svg></button><button type="button" class="st" aria-label="4 stars"><svg class="ms" viewBox="0 0 40 52" width="30" height="39" aria-hidden="true"><rect x="16" y="27" width="9" height="25" rx="4"/><path d="M2 29C2 12 12 2 20 2s18 10 18 27c0 2-3 3-6 3H8c-3 0-6-1-6-3z"/></svg></button><button type="button" class="st" aria-label="5 stars"><svg class="ms" viewBox="0 0 40 52" width="30" height="39" aria-hidden="true"><rect x="16" y="27" width="9" height="25" rx="4"/><path d="M2 29C2 12 12 2 20 2s18 10 18 27c0 2-3 3-6 3H8c-3 0-6-1-6-3z"/></svg></button></div></div>
     <label>Your review (optional)<textarea id="rvText" rows="4" maxlength="400"></textarea></label>
     <div class="rvrow"><button class="btn solid" type="submit">Leave a review</button><span id="rvMsg" aria-live="polite"></span></div>
   </form>
@@ -234,6 +306,7 @@ img.rnd{border-radius:50%}
 </main>
 
 <footer>
+  <div class="forest fe" data-f="c"></div><div class="eyes e4"></div>
   <div class="wrap"><span>© 2026 maHd</span><span>Still alive. Mostly.</span></div>
   <p class="dev">Developed by <strong>Oshun Oluwarotimi Chinedu</strong>, owner of maHd.</p>
   <p class="dev"><a id="adminLink" href="#">Admin</a></p>
@@ -307,6 +380,7 @@ const S={
   hover(t){hiss(t,.2,'lowpass',500,150,.1)},
   whoosh(t){hiss(t,.55,'bandpass',300,3200,.3)},
   tick(t){tone('sine',900,1500,t,.004,.07,.12)},
+  pop(t){tone('sine',320,720,t,.005,.14,.3);tone('sine',900,0,t+.05,.004,.1,.08)},
   chime(t){[880,1109,1319].forEach((f,i)=>tone('sine',f,0,t+i*.11,.01,.7,.16))},
   ping(t,i){tone('sine',520+i*110,0,t,.004,.35,.15)}
 };
@@ -542,6 +616,108 @@ function frame(now){
 requestAnimationFrame(frame);
 })();
 </script>
+<script>
+(function(){
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches,B=document.body;
+const PAL=[['#cfe36a','rgba(216,232,92,.5)'],['#e6e0cc','rgba(230,224,204,.35)'],['#8fb06a','rgba(143,176,106,.45)'],['#d9a05b','rgba(217,160,91,.4)']];
+function shroom(w,o){
+  o=o||{};const p=PAL[Math.random()*PAL.length|0],h=Math.round(w*52/40),eyes=Math.random()<.28;
+  const sp=[[12,14,3],[24,10,2.4],[29,20,2]].map(a=>'<circle cx="'+a[0]+'" cy="'+a[1]+'" r="'+a[2]+'" fill="#fffbe0" opacity=".75"/>').join('');
+  return '<svg viewBox="0 0 40 52" width="'+w+'" height="'+h+'" style="--g:'+p[1]+';--r:'+(o.r||0)+'deg;--d:'+(o.d||0)+'s;'+(o.css||'')+'" aria-hidden="true"><rect x="16" y="27" width="9" height="25" rx="4" fill="#d8cfb4" stroke="#0a0603" stroke-width="2"/><path d="M2 29C2 12 12 2 20 2s18 10 18 27c0 2-3 3-6 3H8c-3 0-6-1-6-3z" fill="'+p[0]+'" stroke="#0a0603" stroke-width="2" stroke-linejoin="round"/>'+sp+(eyes?'<circle class="e" cx="18.5" cy="41" r="1.5" fill="#fff6a8"/><circle class="e" cx="22.5" cy="41" r="1.5" fill="#fff6a8"/>':'')+'</svg>';
+}
+/* 1. mushrooms growing along the bottom of each section */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -6% 0px'});
+[document.querySelector('.hero'),document.getElementById('about'),document.getElementById('reviews'),document.getElementById('hello'),document.querySelector('footer')].forEach(sec=>{
+  if(!sec)return;
+  const d=document.createElement('div');d.className='shrooms bot';
+  const n=Math.max(8,Math.round(innerWidth/85));let h='';
+  for(let i=0;i<n;i++){const w=12+Math.random()*30*(.4+Math.random());h+=shroom(Math.round(w),{r:Math.round(Math.random()*20-10),d:(Math.random()*.9).toFixed(2),css:'left:'+((i+Math.random()*.8)/n*100).toFixed(1)+'%'})}
+  d.innerHTML=h;sec.appendChild(d);
+  if(reduced)d.classList.add('in');else io.observe(d);
+});
+/* 2. tap empty ground and a mushroom sprouts */
+const live=[];
+document.addEventListener('click',e=>{
+  if(reduced||B.classList.contains('lock')||B.classList.contains('stuffopen'))return;
+  if(e.target.closest&&e.target.closest('a,button,input,textarea,label,video,#lb,#intro,#sfxBtn,.gi'))return;
+  const w=22+Math.random()*22,m=document.createElement('div');
+  m.className='sp';m.style.left=e.pageX+'px';m.style.top=e.pageY+'px';
+  m.innerHTML=shroom(Math.round(w),{r:Math.round(Math.random()*16-8),css:'left:-'+Math.round(w/2)+'px'});
+  document.body.appendChild(m);live.push(m);window.sfx&&sfx.play('pop');
+  setTimeout(()=>{m.style.opacity=0},7500);setTimeout(()=>{m.remove();const i=live.indexOf(m);if(i>-1)live.splice(i,1)},8600);
+  while(live.length>14){live.shift().remove()}
+});
+/* 3. eyes that peek from the dark edges and watch you */
+const peeps=new Set();
+function look(el,x,y){const r=el.getBoundingClientRect(),dx=x-(r.left+r.width/2),dy=y-(r.top+r.height/2),d=Math.max(1,Math.hypot(dx,dy)),k=Math.min(3,d/50);el.style.setProperty('--px',(dx/d*k).toFixed(1)+'px');el.style.setProperty('--py',(dy/d*k).toFixed(1)+'px')}
+function peep(){
+  if(reduced||document.hidden||B.classList.contains('lock')||B.classList.contains('stuffopen'))return;
+  const el=document.createElement('div');el.className='peep';el.innerHTML='<i><b></b></i><i><b></b></i>';
+  el.style[Math.random()<.5?'left':'right']=(1.5+Math.random()*5).toFixed(1)+'vw';el.style.top=(18+Math.random()*64).toFixed(0)+'vh';
+  document.body.appendChild(el);peeps.add(el);requestAnimationFrame(()=>el.classList.add('on'));
+  const life=3600+Math.random()*2400;
+  setTimeout(()=>el.classList.remove('on'),life);setTimeout(()=>{el.remove();peeps.delete(el)},life+800);
+}
+if(!reduced){
+  addEventListener('pointermove',e=>peeps.forEach(p=>look(p,e.clientX,e.clientY)),{passive:true});
+  setInterval(()=>peeps.forEach(p=>look(p,Math.random()*innerWidth,Math.random()*innerHeight)),1500);
+  (function loop(){setTimeout(()=>{peep();loop()},7000+Math.random()*6000)})();
+}
+/* 4. eyes in the smoke of the buttons */
+function place(e){e.style.left=(8+Math.random()*68).toFixed(0)+'%';e.style.top=Math.random()<.5?'-13px':'calc(100% + 1px)'}
+document.querySelectorAll('.btn').forEach(b=>{const e=document.createElement('i');e.className='be';e.innerHTML='<u></u><u></u>';b.appendChild(e);place(e);b.addEventListener('pointerenter',()=>place(e));b.addEventListener('focus',()=>place(e))});
+if(!reduced)setInterval(()=>{
+  if(document.hidden)return;
+  const vis=[...document.querySelectorAll('.btn')].filter(b=>{const r=b.getBoundingClientRect();return b.querySelector('.be')&&r.width>0&&r.top>40&&r.bottom<innerHeight-40});
+  if(!vis.length)return;const b=vis[Math.random()*vis.length|0];place(b.querySelector('.be'));b.classList.add('peek');setTimeout(()=>b.classList.remove('peek'),2000);
+},6500);
+/* 5. sections fade up as you reach them */
+if(!reduced&&'IntersectionObserver' in window){
+  document.documentElement.classList.add('jsr');
+  const rv=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rv.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('#about .wrap>div,#reviews .wrap>*,#hello>*').forEach(el=>{el.classList.add('rvl');rv.observe(el)});
+}
+})();
+</script>
+<script>
+(function(){
+const sets={
+ a:{w:360,h:190,i:[['g',95,115,70,0],['g',282,135,55,1.3],['mA',64,60,60,120,.1],['mA',124,118,30,60,.3],['mB',168,88,90,90,.2],['mC',256,122,90,60,.4],['mt',0,166,120,38,0],['mt',130,170,130,34,0],['mt',250,168,110,36,0]]},
+ b:{w:340,h:180,i:[['g',70,125,55,.6],['g',250,100,70,0],['mC',6,118,90,60,.2],['mB',90,92,84,84,.4],['mA',190,46,56,112,.1],['mA',240,110,32,64,.35],['mt',0,160,130,36,0],['mt',150,162,190,34,0]]},
+ c:{w:300,h:170,i:[['g',90,110,60,.4],['g',215,115,50,1.1],['mB',30,84,84,84,.2],['mA',130,52,52,104,.1],['mC',190,108,86,57,.35],['mt',0,150,150,34,0],['mt',150,152,150,32,0]]}
+};
+function build(k){const s=sets[k];return '<svg viewBox="0 0 '+s.w+' '+s.h+'" aria-hidden="true">'+s.i.map(a=>a[0]==='g'?'<circle class="gl" cx="'+a[1]+'" cy="'+a[2]+'" r="'+a[3]+'" fill="url(#gGlow)" style="--d:'+a[4]+'s"/>':'<g class="m'+(a[0]==='mt'?' mt':'')+'" style="--d:'+(a[5]||0)+'s"><use href="#'+a[0]+'" x="'+a[1]+'" y="'+a[2]+'" width="'+a[3]+'" height="'+a[4]+'"/></g>').join('')+'</svg>'}
+document.querySelectorAll('.forest').forEach(el=>el.innerHTML=build(el.dataset.f));
+const eye=cx=>'<g transform="translate('+cx+' 22)"><g clip-path="url(#ek)"><path d="M-13 0C-8-9 8-9 13 0C8 9-8 9-13 0Z" fill="url(#gEye)"/><ellipse class="pu" rx="2.6" ry="7" fill="#050805"/><circle cx="-3.5" cy="-3" r="1.6" fill="#fff" opacity=".85"/><rect class="lid" x="-14" y="-10" width="28" height="20" fill="#070a07"/></g></g>';
+const EYES='<svg viewBox="0 0 90 44" aria-hidden="true"><ellipse cx="45" cy="22" rx="44" ry="21" fill="url(#gDark)"/>'+eye(27)+eye(63)+'</svg>';
+const eyesEls=[...document.querySelectorAll('.eyes')];
+eyesEls.forEach(e=>{e.innerHTML=EYES;e.style.setProperty('--bd',(-Math.random()*5).toFixed(1)+'s')});
+// reveal when scrolled into view, after the intro
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.15});
+(function go(){if(window.introOn){setTimeout(go,300);return}document.querySelectorAll('.forest,.eyes').forEach(el=>io.observe(el))})();
+// tap a mushroom: spores + chime. tap eyes: they shut for a moment
+document.addEventListener('click',e=>{
+  const m=e.target.closest&&e.target.closest('.forest .m:not(.mt)');
+  if(m){const r=m.getBoundingClientRect();window.burst&&window.burst(r.left+r.width/2,r.top+r.height*.25);window.sfx&&sfx.play('ping',Math.floor(Math.random()*5));m.classList.remove('wob');void m.getBoundingClientRect();m.classList.add('wob')}
+  const ey=e.target.closest&&e.target.closest('.eyes');
+  if(ey){ey.classList.add('shut');window.sfx&&sfx.play('tick');setTimeout(()=>ey.classList.remove('shut'),1400)}
+});
+// eyes follow your finger or cursor, and wander when you are idle
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  let px=null,py=null,raf=0,idle=0;
+  const look=()=>{raf=0;eyesEls.forEach(e=>{
+    const r=e.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    if(px===null){e.style.setProperty('--px',(e._rx||0).toFixed(2));e.style.setProperty('--py',(e._ry||0).toFixed(2));return}
+    const dx=px-(r.left+r.width/2),dy=py-(r.top+r.height/2),d=Math.hypot(dx,dy)||1,k=Math.min(3.2,d/40);
+    e.style.setProperty('--px',(dx/d*k).toFixed(2));e.style.setProperty('--py',(dy/d*k*.8).toFixed(2));
+  })};
+  const move=ev=>{const p=ev.touches?ev.touches[0]:ev;px=p.clientX;py=p.clientY;clearTimeout(idle);idle=setTimeout(()=>{px=null},5000);if(!raf)raf=requestAnimationFrame(look)};
+  addEventListener('pointermove',move,{passive:true});addEventListener('touchmove',move,{passive:true});
+  addEventListener('scroll',()=>{if(px!==null&&!raf)raf=requestAnimationFrame(look)},{passive:true});
+  setInterval(()=>{if(px===null){eyesEls.forEach(e=>{e._rx=(Math.random()-.5)*6;e._ry=(Math.random()-.5)*3});look()}},2600);
+}
+})();
+</script>
 <script type="module">
 /* Reviews. To save reviews for everyone, paste your Firebase web config below (see setup steps). */
 const CFG={
@@ -557,12 +733,14 @@ const $=id=>document.getElementById(id),form=$('rvForm'),list=$('rvList'),note=$
 let rating=0,isAdmin=false,items=[],api=null;
 const paint=()=>stars.forEach((b,i)=>b.classList.toggle('on',i<rating));
 stars.forEach((b,i)=>b.addEventListener('click',()=>{rating=i+1;paint();window.sfx&&sfx.play('ping',i)}));
+const MUSH='<rect x="16" y="27" width="9" height="25" rx="4"/><path d="M2 29C2 12 12 2 20 2s18 10 18 27c0 2-3 3-6 3H8c-3 0-6-1-6-3z"/>';
+function mini(on){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 40 52');s.setAttribute('width','15');s.setAttribute('height','20');s.setAttribute('class','ms'+(on?' on':''));s.innerHTML=MUSH;return s}
 function render(){
   list.textContent='';
   if(!items.length){const e=document.createElement('p');e.className='more';e.style.textAlign='left';e.textContent='No reviews yet. Be the first.';list.appendChild(e);return}
   items.forEach(r=>{
     const a=document.createElement('article'),h=document.createElement('div'),n=document.createElement('b'),s=document.createElement('span'),d=document.createElement('small'),p=document.createElement('p');
-    a.className='rv';n.textContent=r.name;s.className='rs';s.textContent='\u2605'.repeat(r.rating)+'\u2606'.repeat(5-r.rating);s.setAttribute('aria-label',r.rating+' out of 5');
+    a.className='rv';n.textContent=r.name;s.className='rs';s.append(...[1,2,3,4,5].map(i=>mini(i<=r.rating)));s.setAttribute('aria-label',r.rating+' out of 5');
     h.append(n,s);d.textContent=r.at?r.at.toLocaleDateString(undefined,{year:'numeric',month:'short',day:'numeric'}):'Just now';p.textContent=r.text;
     a.append(h,d);if(r.text)a.appendChild(p);
     if(isAdmin){
