@@ -13,14 +13,14 @@
 <meta property="og:site_name" content="maHd">
 <meta property="og:title" content="maHd — Creative, with a bone to pick.">
 <meta property="og:description" content="Visual art, characters, and edits by maHd.">
-<meta property="og:image" content="mahd-og-card.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
+<meta property="og:image" content="og-image.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="571">
 <meta property="og:image:alt" content="maHd — Creative, with a bone to pick.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="maHd — Creative, with a bone to pick.">
 <meta name="twitter:description" content="Visual art, characters, and edits by maHd.">
-<meta name="twitter:image" content="mahd-og-card.png">
+<meta name="twitter:image" content="og-image.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Karla:wght@400;600;800&display=swap" rel="stylesheet">
@@ -248,10 +248,21 @@ img.rnd{border-radius:50%}
 #work{position:relative;padding:70px 6vw 90px;background:var(--brown)}
 #work h2{font-size:clamp(44px,6vw,76px);color:var(--bone)}
 #work .lede{color:var(--on-ink-dim);margin:14px 0 36px;max-width:46ch}
-.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(220px,44%),1fr));gap:28px 22px;align-items:end}
-.wgrid figure{margin:0;text-align:center}
-.wgrid .gi img{max-height:290px;width:auto;max-width:100%;margin:0 auto}
-.wgrid figcaption{font-family:var(--brush);font-size:24px;margin-top:12px;color:var(--bone)}
+.wdeck{position:relative;margin:0 -6vw}
+.wgrid{display:flex;gap:26px;align-items:center;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding:34px max(6vw,calc(50% - 155px)) 40px;perspective:1100px;cursor:grab}
+.wgrid::-webkit-scrollbar{display:none}
+.wgrid.drag{cursor:grabbing;scroll-snap-type:none;scroll-behavior:auto;user-select:none}
+.wgrid figure{flex:0 0 clamp(230px,64vw,300px);margin:0;text-align:center;scroll-snap-align:center;transform-style:preserve-3d;will-change:transform,opacity;transform:perspective(1000px) translate3d(0,var(--wy,0px),var(--wz,0px)) rotateY(var(--wry,0deg)) scale(var(--ws,1));opacity:var(--wo,1);transition:opacity .2s ease}
+.wgrid .empty{flex:1 0 100%;text-align:left;padding:0 6vw}
+.wgrid .gi img{max-height:310px;width:auto;max-width:100%;margin:0 auto}
+.wgrid figcaption{font-family:var(--brush);font-size:26px;margin-top:14px;color:var(--bone)}
+.wnav{position:absolute;top:46%;z-index:12;width:44px;height:44px;border:0;border-radius:50%;background:rgba(10,14,10,.76);color:var(--bone);font-size:24px;line-height:1;display:grid;place-items:center;cursor:pointer;box-shadow:0 0 0 1px rgba(230,224,204,.24);transform:translateY(-50%);transition:color .2s,background .2s,opacity .2s}
+.wnav:hover,.wnav:focus-visible{color:var(--glow);background:rgba(15,24,16,.94)}
+.wnav[hidden]{display:none}
+.wnav.wp{left:max(10px,2vw)}
+.wnav.wn{right:max(10px,2vw)}
+@media (max-width:520px){.wnav{width:36px;height:36px;font-size:20px}}
+@media (prefers-reduced-motion:reduce){.wgrid figure{transform:none!important;opacity:1!important}}
 .wmore{margin-top:38px}
 /* gallery filter pills */
 .filts{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0 0}
@@ -323,6 +334,28 @@ img.rnd{border-radius:50%}
 .wl-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 10px;background:rgba(230,224,204,.04);border-radius:5px;font-size:14px}
 .wl-item span{overflow-wrap:anywhere;color:var(--bone)}
 .wl-item small{color:var(--on-ink-dim);font-size:12px;margin-left:8px;white-space:nowrap}
+
+/* tactile 2.5D depth */
+.t3d{transform-style:preserve-3d;will-change:transform;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.t3d.act{transition:transform .08s linear}
+#artwrap.t3d{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translate3d(0,var(--sy,0px),0)}
+#artwrap.t3d::before{transform:translateZ(-24px)}
+#artwrap.t3d .art{transform:translateZ(26px)}
+.logowrap.t3d{transform:perspective(1000px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.logowrap.t3d img{transform:translateZ(24px)}
+.skullbox.t3d{transform:perspective(950px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.skullbox.t3d .bubble{transform:translate(-50%,-100%) translateZ(40px);box-shadow:0 12px 24px rgba(0,0,0,.38)}
+.skullbox.t3d .skull{transform:translateZ(18px)}
+.skullbox.t3d .skull.nudge{transform:translateZ(24px) rotate(-5deg) scale(1.03)}
+.gi{transform-style:preserve-3d;will-change:transform;transition:transform .45s cubic-bezier(.22,1,.36,1)}
+.gi.act{transition:transform .08s linear}
+.gi.t3d{transform:perspective(850px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale3d(var(--sc,1),var(--sc,1),1)}
+.gi.t3d img{transform:translateZ(18px)}
+.gi.t3d .pl{transform:translate(-50%,-50%) translateZ(34px)}
+.gi::after{content:"";position:absolute;inset:0;border-radius:4px;pointer-events:none;opacity:var(--go,0);transition:opacity .35s ease;background:radial-gradient(circle 220px at var(--gx,50%) var(--gy,50%),rgba(232,244,140,.26),rgba(216,232,92,.08) 45%,transparent 75%);mix-blend-mode:screen;transform:translateZ(22px)}
+.gi.act::after{transition:opacity .12s ease}
+.forest{will-change:transform}
+@media (prefers-reduced-motion:reduce){.t3d,.gi,.gi::after{transform:none!important;transition:none!important;opacity:0}}
 </style>
 </head>
 <body>
@@ -402,7 +435,7 @@ img.rnd{border-radius:50%}
       <input id="wUpFile" type="file" accept="image/*,video/*" multiple hidden>
       <div class="rvrow"><button type="button" class="adm-btn on" id="wUpPick">+ Upload directly to Selected work</button><span id="wUpMsg" class="adm-msg" aria-live="polite"></span></div>
     </div>
-    <div class="wgrid" id="workGrid"></div>
+    <div class="wdeck"><button type="button" class="wnav wp" id="wPrev" aria-label="Previous work" hidden>&#8249;</button><div class="wgrid" id="workGrid"></div><button type="button" class="wnav wn" id="wNext" aria-label="Next work" hidden>&#8250;</button></div>
     <div class="wmore"><a class="btn solid" href="#stuff">See all in My stuff &rarr;</a></div>
   </div>
 </section>
@@ -1433,6 +1466,168 @@ if(wUpFile)wUpFile.addEventListener('change',async()=>{
     });
     [adminBtn,adminBtn2].forEach(a=>a.addEventListener('click',e=>{e.preventDefault();(isAdmin?api.logout():api.login()).catch(()=>{})}));
   }catch(err){demo()}
+})();
+</script>
+<script>
+(function(){
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const fine=matchMedia('(hover:hover)').matches;
+const statics=[
+  {el:document.getElementById('artwrap'),max:9,sc:1.02},
+  {el:document.querySelector('.skullbox'),max:10,sc:1.02},
+  {el:document.querySelector('.logowrap'),max:8,sc:1.02}
+].filter(x=>x.el);
+statics.forEach(x=>x.el.classList.add('t3d'));
+
+function applyTilt(el,clientX,clientY,maxDeg,sc){
+  const r=el.getBoundingClientRect();
+  if(!r.width||!r.height)return;
+  const nx=Math.max(-1,Math.min(1,((clientX-r.left)/r.width)*2-1));
+  const ny=Math.max(-1,Math.min(1,((clientY-r.top)/r.height)*2-1));
+  el.classList.add('t3d','act');
+  el.style.setProperty('--rx',(-ny*maxDeg).toFixed(2)+'deg');
+  el.style.setProperty('--ry',(nx*maxDeg).toFixed(2)+'deg');
+  el.style.setProperty('--sc',String(sc||1.03));
+  el.style.setProperty('--gx',((nx+1)*50).toFixed(1)+'%');
+  el.style.setProperty('--gy',((ny+1)*50).toFixed(1)+'%');
+  el.style.setProperty('--go','1');
+}
+function resetTilt(el){
+  if(!el)return;
+  el.classList.remove('act');
+  el.style.setProperty('--rx','0deg');
+  el.style.setProperty('--ry','0deg');
+  el.style.setProperty('--sc','1');
+  el.style.setProperty('--go','0');
+}
+
+// Desktop pointer tilt for hero, skull, logo
+if(fine){
+  statics.forEach(({el,max,sc})=>{
+    el.addEventListener('pointermove',e=>applyTilt(el,e.clientX,e.clientY,max,sc),{passive:true});
+    el.addEventListener('pointerleave',()=>resetTilt(el));
+  });
+  // Event-delegated tilt for all artwork cards (Selected work & My stuff, including dynamic uploads)
+  let activeCard=null;
+  document.addEventListener('pointermove',e=>{
+    const card=e.target.closest&&e.target.closest('.gi');
+    if(activeCard&&activeCard!==card)resetTilt(activeCard);
+    activeCard=card||null;
+    if(card)applyTilt(card,e.clientX,e.clientY,11,1.03);
+  },{passive:true});
+  document.addEventListener('pointerleave',()=>{if(activeCard){resetTilt(activeCard);activeCard=null}});
+}else{
+  // Touch-friendly tactile tilt without blocking scroll
+  let tCard=null;
+  document.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1)return;
+    const t=e.touches[0],el=e.target.closest&&e.target.closest('#artwrap,.skullbox,.logowrap,.gi');
+    if(el){tCard=el;applyTilt(el,t.clientX,t.clientY,el.classList.contains('gi')?9:7,1.02)}
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(!tCard||e.touches.length!==1)return;
+    const t=e.touches[0];
+    applyTilt(tCard,t.clientX,t.clientY,tCard.classList.contains('gi')?9:7,1.02);
+  },{passive:true});
+  const endT=()=>{if(tCard){resetTilt(tCard);tCard=null}};
+  document.addEventListener('touchend',endT,{passive:true});
+  document.addEventListener('touchcancel',endT,{passive:true});
+}
+
+// Subtle 2.5D scroll depth parallax for hero art & foreground mushrooms
+const art=document.getElementById('artwrap');
+const forests=[...document.querySelectorAll('.forest')];
+let sraf=0;
+function onScroll(){
+  sraf=0;
+  if(document.body.classList.contains('stuffopen'))return;
+  const vh=innerHeight||800;
+  if(art){
+    const r=art.getBoundingClientRect();
+    if(r.bottom>-80&&r.top<vh+80){
+      const p=(r.top+r.height/2-vh/2)/vh;
+      art.style.setProperty('--sy',(p*-22).toFixed(1)+'px');
+    }
+  }
+  forests.forEach(f=>{
+    const r=f.getBoundingClientRect();
+    if(r.bottom>-60&&r.top<vh+60){
+      const p=(r.top+r.height/2-vh/2)/vh;
+      const flip=f.classList.contains('fd')?'scaleX(-1) ':'';
+      f.style.transform=flip+'translate3d(0,'+(p*16).toFixed(1)+'px,0)';
+    }
+  });
+}
+addEventListener('scroll',()=>{if(!sraf)sraf=requestAnimationFrame(onScroll)},{passive:true});
+onScroll();
+})();
+</script>
+<script>
+(function(){
+const wg=document.getElementById('workGrid'),wp=document.getElementById('wPrev'),wn=document.getElementById('wNext');
+if(!wg)return;
+const reduced=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let raf=0;
+function updateSlide(){
+  raf=0;
+  const figs=[...wg.querySelectorAll('figure')];
+  const multi=figs.length>1;
+  if(wp)wp.hidden=!multi;
+  if(wn)wn.hidden=!multi;
+  if(reduced||!figs.length)return;
+  const gr=wg.getBoundingClientRect(),cx=gr.left+gr.width/2,span=Math.max(220,Math.min(gr.width*.46,340));
+  figs.forEach(fig=>{
+    const r=fig.getBoundingClientRect();
+    const d=(r.left+r.width/2-cx)/span;
+    const ad=Math.abs(d);
+    const ry=Math.max(-34,Math.min(34,-d*24));
+    const sc=Math.max(.8,1-Math.min(ad,1.5)*.14);
+    const wz=-Math.min(ad,1.5)*70;
+    const wy=Math.min(ad,1.5)*10;
+    const op=Math.max(.45,1-Math.min(ad,1.5)*.34);
+    fig.style.setProperty('--wry',ry.toFixed(2)+'deg');
+    fig.style.setProperty('--ws',sc.toFixed(3));
+    fig.style.setProperty('--wz',wz.toFixed(1)+'px');
+    fig.style.setProperty('--wy',wy.toFixed(1)+'px');
+    fig.style.setProperty('--wo',op.toFixed(2));
+    fig.style.zIndex=String(Math.max(1,20-Math.round(ad*10)));
+  });
+}
+const sched=()=>{if(!raf)raf=requestAnimationFrame(updateSlide)};
+wg.addEventListener('scroll',sched,{passive:true});
+addEventListener('resize',sched,{passive:true});
+new MutationObserver(()=>{sched();setTimeout(sched,80)}).observe(wg,{childList:true});
+function step(dir){
+  const figs=[...wg.querySelectorAll('figure')];
+  if(figs.length<2)return;
+  const gr=wg.getBoundingClientRect(),cx=gr.left+gr.width/2;
+  let best=0,bestD=1e9;
+  figs.forEach((f,i)=>{const d=Math.abs(f.getBoundingClientRect().left+f.offsetWidth/2-cx);if(d<bestD){bestD=d;best=i}});
+  const next=Math.max(0,Math.min(figs.length-1,best+dir));
+  const target=figs[next];
+  wg.scrollTo({left:target.offsetLeft-(wg.clientWidth-target.offsetWidth)/2,behavior:'smooth'});
+  window.sfx&&sfx.play('tick');
+}
+if(wp)wp.addEventListener('click',()=>step(-1));
+if(wn)wn.addEventListener('click',()=>step(1));
+// Desktop mouse drag-to-slide
+let down=false,sx=0,sl=0,moved=false;
+wg.addEventListener('pointerdown',e=>{
+  if(e.pointerType!=='mouse'||e.button!==0)return;
+  if(e.target.closest&&e.target.closest('.adm-bar,.adm-edit,input,textarea,select'))return;
+  down=true;moved=false;sx=e.clientX;sl=wg.scrollLeft;wg.classList.add('drag');
+});
+addEventListener('pointermove',e=>{
+  if(!down)return;
+  const dx=e.clientX-sx;
+  if(Math.abs(dx)>6)moved=true;
+  if(moved)wg.scrollLeft=sl-dx;
+});
+function endDrag(){if(!down)return;down=false;wg.classList.remove('drag');if(moved)setTimeout(()=>{moved=false},60)}
+addEventListener('pointerup',endDrag);
+addEventListener('pointercancel',endDrag);
+wg.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+sched();
 })();
 </script>
 </body>
